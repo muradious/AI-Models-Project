@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "test_size": 0.2,
+  "stratified_on": "default",
+  "n_train": 23972,
+  "n_test": 5993,
+  "default_rate_train": 0.2213,
+  "default_rate_test": 0.2213,
+  "train_ids_sha256": "01ce3534dfc846064aa1098b151108b1754efa29acc279941ea963da2d2ed7b3",
+  "test_ids_sha256": "02696b253f9fa85edef28c76af24cf82a553fa3994b105e9920a9055dd42a6ee",
+  "raw_file_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "versions": {
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1"
+  },
+  "cleaning": {
+    "rows_raw": 30000,
+    "missing_values": 0,
+    "min_LIMIT_BAL": 10000,
+    "min_AGE": 21,
+    "invalid_zero_limit_or_age": 0,
+    "rows_with_negative_bill": 1930,
+    "undocumented_codes": {
+      "EDUCATION_0": 14,
+      "EDUCATION_5": 280,
+      "EDUCATION_6": 51,
+      "MARRIAGE_0": 54,
+      "rows_affected": 399
+    },
+    "exact_duplicates_removed": 35,
+    "feature_groups_with_conflicting_target": 21,
+    "rows_clean": 29965,
+    "default_rate": 0.2213
+  }
+}

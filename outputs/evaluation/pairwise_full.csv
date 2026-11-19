@@ -1,0 +1,76 @@
+rows,comparison,metric,diff,ci_low,ci_high,clear_difference
+full,Logistic Regression - Decision Tree,roc_auc,-0.0272,-0.042,-0.0134,True
+full,Logistic Regression - Decision Tree,pr_auc,-0.0048,-0.0212,0.0115,False
+full,Logistic Regression - Decision Tree,f1,-0.024,-0.0393,-0.0073,True
+full,Logistic Regression - Decision Tree,recall,-0.0592,-0.0774,-0.0419,True
+full,Logistic Regression - Decision Tree,precision,0.0165,-0.0001,0.0339,False
+full,Logistic Regression - LDA,roc_auc,0.0016,-0.0002,0.0033,False
+full,Logistic Regression - LDA,pr_auc,0.0012,-0.0005,0.0029,False
+full,Logistic Regression - LDA,f1,0.0049,-0.0007,0.0107,False
+full,Logistic Regression - LDA,recall,0.0128,0.0068,0.0195,True
+full,Logistic Regression - LDA,precision,-0.0062,-0.0134,0.0005,False
+full,Logistic Regression - Random Forest,roc_auc,-0.0546,-0.068,-0.0418,True
+full,Logistic Regression - Random Forest,pr_auc,-0.0505,-0.0673,-0.0352,True
+full,Logistic Regression - Random Forest,f1,-0.0339,-0.052,-0.0177,True
+full,Logistic Regression - Random Forest,recall,-0.0801,-0.1007,-0.0605,True
+full,Logistic Regression - Random Forest,precision,0.0168,-0.0013,0.0357,False
+full,Logistic Regression - SVM (RBF),roc_auc,-0.0308,-0.0431,-0.0195,True
+full,Logistic Regression - SVM (RBF),pr_auc,0.0212,0.0046,0.0395,True
+full,Logistic Regression - SVM (RBF),f1,-0.0226,-0.0375,-0.0073,True
+full,Logistic Regression - SVM (RBF),recall,-0.0966,-0.1144,-0.0791,True
+full,Logistic Regression - SVM (RBF),precision,0.0505,0.0348,0.0681,True
+full,Logistic Regression - MLP (deep NN),roc_auc,-0.0464,-0.0584,-0.0349,True
+full,Logistic Regression - MLP (deep NN),pr_auc,-0.0291,-0.0447,-0.0132,True
+full,Logistic Regression - MLP (deep NN),f1,-0.03,-0.047,-0.0131,True
+full,Logistic Regression - MLP (deep NN),recall,-0.1119,-0.1311,-0.0922,True
+full,Logistic Regression - MLP (deep NN),precision,0.0489,0.0308,0.0687,True
+full,Decision Tree - LDA,roc_auc,0.0288,0.0143,0.0435,True
+full,Decision Tree - LDA,pr_auc,0.006,-0.0103,0.0227,False
+full,Decision Tree - LDA,f1,0.0285,0.0129,0.0436,True
+full,Decision Tree - LDA,recall,0.0719,0.0546,0.0897,True
+full,Decision Tree - LDA,precision,-0.0227,-0.0408,-0.0065,True
+full,Decision Tree - Random Forest,roc_auc,-0.0274,-0.0351,-0.0199,True
+full,Decision Tree - Random Forest,pr_auc,-0.0457,-0.0577,-0.0334,True
+full,Decision Tree - Random Forest,f1,-0.0102,-0.021,0.0011,False
+full,Decision Tree - Random Forest,recall,-0.021,-0.0339,-0.0075,True
+full,Decision Tree - Random Forest,precision,-0.0001,-0.0123,0.0126,False
+full,Decision Tree - SVM (RBF),roc_auc,-0.0034,-0.0137,0.0075,False
+full,Decision Tree - SVM (RBF),pr_auc,0.026,0.0072,0.0452,True
+full,Decision Tree - SVM (RBF),f1,0.0014,-0.0099,0.012,False
+full,Decision Tree - SVM (RBF),recall,-0.0369,-0.0512,-0.0238,True
+full,Decision Tree - SVM (RBF),precision,0.034,0.022,0.0466,True
+full,Decision Tree - MLP (deep NN),roc_auc,-0.0188,-0.0283,-0.0091,True
+full,Decision Tree - MLP (deep NN),pr_auc,-0.0244,-0.0392,-0.0092,True
+full,Decision Tree - MLP (deep NN),f1,-0.0062,-0.0185,0.0077,False
+full,Decision Tree - MLP (deep NN),recall,-0.0521,-0.068,-0.0361,True
+full,Decision Tree - MLP (deep NN),precision,0.0321,0.0181,0.048,True
+full,LDA - Random Forest,roc_auc,-0.056,-0.0701,-0.0431,True
+full,LDA - Random Forest,pr_auc,-0.0517,-0.0683,-0.0361,True
+full,LDA - Random Forest,f1,-0.0389,-0.0563,-0.0219,True
+full,LDA - Random Forest,recall,-0.093,-0.1134,-0.0736,True
+full,LDA - Random Forest,precision,0.0234,0.004,0.0411,True
+full,LDA - SVM (RBF),roc_auc,-0.0323,-0.0449,-0.0207,True
+full,LDA - SVM (RBF),pr_auc,0.0199,0.0032,0.0383,True
+full,LDA - SVM (RBF),f1,-0.0272,-0.0429,-0.0122,True
+full,LDA - SVM (RBF),recall,-0.1094,-0.1273,-0.0909,True
+full,LDA - SVM (RBF),precision,0.0572,0.0408,0.0739,True
+full,LDA - MLP (deep NN),roc_auc,-0.048,-0.0606,-0.0361,True
+full,LDA - MLP (deep NN),pr_auc,-0.0301,-0.046,-0.0146,True
+full,LDA - MLP (deep NN),f1,-0.0348,-0.0524,-0.0179,True
+full,LDA - MLP (deep NN),recall,-0.1243,-0.144,-0.105,True
+full,LDA - MLP (deep NN),precision,0.0555,0.0361,0.0753,True
+full,Random Forest - SVM (RBF),roc_auc,0.0238,0.016,0.0321,True
+full,Random Forest - SVM (RBF),pr_auc,0.0719,0.0538,0.0912,True
+full,Random Forest - SVM (RBF),f1,0.0116,-0.0001,0.0222,False
+full,Random Forest - SVM (RBF),recall,-0.0161,-0.0309,-0.003,True
+full,Random Forest - SVM (RBF),precision,0.034,0.0213,0.0468,True
+full,Random Forest - MLP (deep NN),roc_auc,0.0084,0.0014,0.0152,True
+full,Random Forest - MLP (deep NN),pr_auc,0.0214,0.0071,0.0349,True
+full,Random Forest - MLP (deep NN),f1,0.0037,-0.0084,0.0171,False
+full,Random Forest - MLP (deep NN),recall,-0.0314,-0.0461,-0.0162,True
+full,Random Forest - MLP (deep NN),precision,0.0322,0.0183,0.046,True
+full,SVM (RBF) - MLP (deep NN),roc_auc,-0.0154,-0.0235,-0.0076,True
+full,SVM (RBF) - MLP (deep NN),pr_auc,-0.0505,-0.0681,-0.0315,True
+full,SVM (RBF) - MLP (deep NN),f1,-0.0073,-0.0196,0.0052,False
+full,SVM (RBF) - MLP (deep NN),recall,-0.0151,-0.0292,-0.0007,True
+full,SVM (RBF) - MLP (deep NN),precision,-0.0018,-0.0146,0.0115,False

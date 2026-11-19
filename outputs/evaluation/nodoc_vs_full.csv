@@ -1,0 +1,31 @@
+rows,comparison,metric,diff,ci_low,ci_high,clear_difference
+nodoc_rows,Logistic Regression: nodoc - full,roc_auc,-0.0001,-0.0005,0.0004,False
+nodoc_rows,Logistic Regression: nodoc - full,pr_auc,-0.0003,-0.0011,0.0004,False
+nodoc_rows,Logistic Regression: nodoc - full,f1,-0.0029,-0.008,0.0029,False
+nodoc_rows,Logistic Regression: nodoc - full,recall,0.0112,0.0061,0.0174,True
+nodoc_rows,Logistic Regression: nodoc - full,precision,-0.0205,-0.0279,-0.0126,True
+nodoc_rows,Decision Tree: nodoc - full,roc_auc,0.0047,0.0013,0.0086,True
+nodoc_rows,Decision Tree: nodoc - full,pr_auc,-0.0008,-0.0103,0.0084,False
+nodoc_rows,Decision Tree: nodoc - full,f1,-0.0031,-0.0105,0.0041,False
+nodoc_rows,Decision Tree: nodoc - full,recall,-0.0095,-0.0179,-0.0008,True
+nodoc_rows,Decision Tree: nodoc - full,precision,0.0036,-0.0058,0.0122,False
+nodoc_rows,LDA: nodoc - full,roc_auc,-0.0,-0.0005,0.0004,False
+nodoc_rows,LDA: nodoc - full,pr_auc,-0.0002,-0.001,0.0005,False
+nodoc_rows,LDA: nodoc - full,f1,-0.0002,-0.0083,0.0085,False
+nodoc_rows,LDA: nodoc - full,recall,0.0266,0.0185,0.0349,True
+nodoc_rows,LDA: nodoc - full,precision,-0.0342,-0.0449,-0.024,True
+nodoc_rows,Random Forest: nodoc - full,roc_auc,0.0,-0.0017,0.0019,False
+nodoc_rows,Random Forest: nodoc - full,pr_auc,-0.001,-0.0047,0.0027,False
+nodoc_rows,Random Forest: nodoc - full,f1,0.0032,-0.004,0.0095,False
+nodoc_rows,Random Forest: nodoc - full,recall,0.0015,-0.0068,0.0094,False
+nodoc_rows,Random Forest: nodoc - full,precision,0.0046,-0.0023,0.0116,False
+nodoc_rows,SVM (RBF): nodoc - full,roc_auc,0.0003,-0.0004,0.0009,False
+nodoc_rows,SVM (RBF): nodoc - full,pr_auc,0.0011,-0.001,0.0029,False
+nodoc_rows,SVM (RBF): nodoc - full,f1,-0.0029,-0.0114,0.0055,False
+nodoc_rows,SVM (RBF): nodoc - full,recall,-0.0352,-0.0454,-0.0254,True
+nodoc_rows,SVM (RBF): nodoc - full,precision,0.0244,0.0155,0.033,True
+nodoc_rows,MLP (deep NN): nodoc - full,roc_auc,-0.0016,-0.0059,0.0027,False
+nodoc_rows,MLP (deep NN): nodoc - full,pr_auc,-0.0074,-0.0191,0.004,False
+nodoc_rows,MLP (deep NN): nodoc - full,f1,-0.009,-0.0186,0.0023,False
+nodoc_rows,MLP (deep NN): nodoc - full,recall,-0.0008,-0.0138,0.0118,False
+nodoc_rows,MLP (deep NN): nodoc - full,precision,-0.0142,-0.0248,-0.0022,True

@@ -1,0 +1,31 @@
+rows,comparison,metric,diff,ci_low,ci_high,clear_difference
+full,Logistic Regression: unaware - full,roc_auc,-0.002,-0.0037,-0.0002,True
+full,Logistic Regression: unaware - full,pr_auc,-0.0012,-0.004,0.0017,False
+full,Logistic Regression: unaware - full,f1,-0.0016,-0.0098,0.0065,False
+full,Logistic Regression: unaware - full,recall,0.0046,-0.0045,0.0138,False
+full,Logistic Regression: unaware - full,precision,-0.0103,-0.0196,-0.0011,True
+full,Decision Tree: unaware - full,roc_auc,0.0,0.0,0.0,False
+full,Decision Tree: unaware - full,pr_auc,0.0,0.0,0.0,False
+full,Decision Tree: unaware - full,f1,0.0,0.0,0.0,False
+full,Decision Tree: unaware - full,recall,0.0,0.0,0.0,False
+full,Decision Tree: unaware - full,precision,0.0,0.0,0.0,False
+full,LDA: unaware - full,roc_auc,-0.0021,-0.0038,-0.0002,True
+full,LDA: unaware - full,pr_auc,-0.0016,-0.0043,0.0012,False
+full,LDA: unaware - full,f1,0.0028,-0.006,0.0107,False
+full,LDA: unaware - full,recall,0.0229,0.0136,0.0315,True
+full,LDA: unaware - full,precision,-0.0235,-0.0349,-0.0137,True
+full,Random Forest: unaware - full,roc_auc,-0.0004,-0.0022,0.0016,False
+full,Random Forest: unaware - full,pr_auc,-0.0027,-0.0057,0.0005,False
+full,Random Forest: unaware - full,f1,0.0008,-0.0054,0.0068,False
+full,Random Forest: unaware - full,recall,0.0045,-0.0031,0.0118,False
+full,Random Forest: unaware - full,precision,-0.0025,-0.0091,0.004,False
+full,SVM (RBF): unaware - full,roc_auc,-0.0004,-0.004,0.0032,False
+full,SVM (RBF): unaware - full,pr_auc,-0.0028,-0.0124,0.0074,False
+full,SVM (RBF): unaware - full,f1,0.0037,-0.0027,0.0103,False
+full,SVM (RBF): unaware - full,recall,-0.0175,-0.0254,-0.0104,True
+full,SVM (RBF): unaware - full,precision,0.021,0.0141,0.0283,True
+full,MLP (deep NN): unaware - full,roc_auc,0.0044,-0.0008,0.01,False
+full,MLP (deep NN): unaware - full,pr_auc,0.0085,0.0002,0.0165,True
+full,MLP (deep NN): unaware - full,f1,-0.003,-0.0135,0.0073,False
+full,MLP (deep NN): unaware - full,recall,-0.0024,-0.016,0.0095,False
+full,MLP (deep NN): unaware - full,precision,-0.003,-0.0143,0.0091,False

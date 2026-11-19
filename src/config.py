@@ -22,6 +22,8 @@ TEST_CSV = PROCESSED_DIR / "test.csv"
 MANIFEST_JSON = PROCESSED_DIR / "split_manifest.json"
 FIGURES_DIR = CODE_DIR / "figures"
 OUTPUTS_DIR = CODE_DIR / "outputs"
+MODELS_DIR = CODE_DIR / "models"                 # fitted model bundles (train.py), one folder per variant
+MODELING_DIR = OUTPUTS_DIR / "modeling"          # CV tables and out-of-fold predictions (train.py)
 
 UCI_URL = "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip"
 

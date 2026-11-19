@@ -32,58 +32,74 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import CATEGORICAL, CATEGORY_LEVELS, N_SPLITS, NUMERIC, SEED  # noqa: E402
 
 
-def _onehot() -> OneHotEncoder:
+def _columns(drop=()) -> tuple[list[str], list[str]]:
+    """Numeric and categorical columns the model may use, after removing `drop`."""
+    drop = set(drop)
+    unknown = drop - set(NUMERIC) - set(CATEGORICAL)
+    if unknown:
+        raise ValueError(f"Cannot drop unknown columns: {sorted(unknown)}")
+    return [c for c in NUMERIC if c not in drop], [c for c in CATEGORICAL if c not in drop]
+
+
+def _onehot(categorical=CATEGORICAL) -> OneHotEncoder:
     # Fixed levels (not learned from data). A binary column (SEX) becomes one column, SEX_2.
     return OneHotEncoder(
-        categories=[CATEGORY_LEVELS[c] for c in CATEGORICAL],
+        categories=[CATEGORY_LEVELS[c] for c in categorical],
         drop="if_binary", handle_unknown="ignore", sparse_output=False,
     )
 
 
-def build_preprocessor(scale: bool = True) -> ColumnTransformer:
+def build_preprocessor(scale: bool = True, drop=()) -> ColumnTransformer:
     """Scale numeric columns (optional) and one-hot encode SEX, EDUCATION, MARRIAGE.
 
     Output is a DataFrame with readable column names (needed by SHAP / LIME plots).
     scale=False leaves numeric columns in original units, which is what you want for trees.
+    drop: columns the model must NOT see (e.g. ("SEX", "AGE") for the fairness-through-unawareness
+          models). They are discarded by the ColumnTransformer, so the pipeline still accepts the
+          full 23-column X and those columns have exactly zero effect on its predictions.
     """
-    pre = ColumnTransformer(
-        [("num", StandardScaler() if scale else "passthrough", NUMERIC),
-         ("cat", _onehot(), CATEGORICAL)],
-        verbose_feature_names_out=False,
-    )
+    num, cat = _columns(drop)
+    parts = [("num", StandardScaler() if scale else "passthrough", num)]
+    if cat:
+        parts.append(("cat", _onehot(cat), cat))
+    pre = ColumnTransformer(parts, verbose_feature_names_out=False)  # remainder="drop"
     pre.set_output(transform="pandas")
     return pre
 
 
-def build_pipeline(estimator, scale: bool = True, resample: str | None = None):
+def build_pipeline(estimator, scale: bool = True, resample: str | None = None, drop=()):
     """Preprocessing + (optional resampling) + estimator, as ONE object.
 
     resample: None (recommended: use class_weight on the estimator instead),
               "undersample", "oversample" (random duplicates), or "smote" (synthetic points).
     Resampling happens only when fitting, and only on the rows of the current training fold.
     The validation fold and the test set are never resampled.
+    drop: columns hidden from the model (see build_preprocessor).
     """
     if resample is None:
-        return Pipeline([("prep", build_preprocessor(scale)), ("clf", estimator)])
+        return Pipeline([("prep", build_preprocessor(scale, drop)), ("clf", estimator)])
 
     if resample in ("undersample", "oversample"):
         sampler = (RandomUnderSampler if resample == "undersample" else RandomOverSampler)(random_state=SEED)
-        return ImbPipeline([("prep", build_preprocessor(scale)), ("resample", sampler), ("clf", estimator)])
+        return ImbPipeline([("prep", build_preprocessor(scale, drop)), ("resample", sampler), ("clf", estimator)])
 
     if resample == "smote":
         # SMOTE interpolates between rows. Doing that on one-hot columns would create invalid
         # mixes (e.g. two EDUCATION dummies = 1), so: scale numerics, keep raw category CODES,
         # run SMOTENC on those codes, and only then one-hot encode.
-        n_num = len(NUMERIC)
+        num, cat = _columns(drop)
+        if not cat:
+            raise ValueError("SMOTENC needs at least one categorical column; use 'oversample' instead.")
+        n_num = len(num)
         stage1 = ColumnTransformer(
-            [("num", StandardScaler() if scale else "passthrough", NUMERIC),
-             ("cat", "passthrough", CATEGORICAL)],
+            [("num", StandardScaler() if scale else "passthrough", num),
+             ("cat", "passthrough", cat)],
             verbose_feature_names_out=False,
         )
         stage1.set_output(transform="pandas")
-        smote = SMOTENC(categorical_features=list(range(n_num, n_num + len(CATEGORICAL))), random_state=SEED)
+        smote = SMOTENC(categorical_features=list(range(n_num, n_num + len(cat))), random_state=SEED)
         stage2 = ColumnTransformer(
-            [("num", "passthrough", NUMERIC), ("cat", _onehot(), CATEGORICAL)],
+            [("num", "passthrough", num), ("cat", _onehot(cat), cat)],
             verbose_feature_names_out=False,
         )
         stage2.set_output(transform="pandas")

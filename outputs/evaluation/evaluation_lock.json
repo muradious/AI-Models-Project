@@ -1,0 +1,35 @@
+{
+  "evaluated_at": "2026-11-19T17:50:52+00:00",
+  "test_ids_sha256": "02696b253f9fa85edef28c76af24cf82a553fa3994b105e9920a9055dd42a6ee",
+  "test_ids_sha256_check": "02696b253f9fa85edef28c76af24cf82a553fa3994b105e9920a9055dd42a6ee",
+  "n_boot": 1000,
+  "seed": 42,
+  "variants": [
+    "full",
+    "unaware",
+    "full_nodoc"
+  ],
+  "bundle_sha256": {
+    "full/logreg": "3bbfb097b2d64be6b43b2cc24a49528129a277d55eafb630d91d88818edc1b42",
+    "full/tree": "af55d645ad77d9e4a4d8380c5d35f3222dca8dba2b5edbaaf87b3297a82af301",
+    "full/lda": "4dca10af26461a8135d33921234770659aac7b9d78f79e3204961c06c733a414",
+    "full/rf": "d18ea44cafd07f259d76f4aa73fad841b56f822cca9015f1acb77e978cbef355",
+    "full/svm": "eddd84208bafd9a77358bec4d7b6fd2d1f70591268014b7ccaca6da1c9078fa8",
+    "full/mlp": "2d9dc415b4a27eca9651fa4521eceb11eb749498439ba8399324705f8f9d01ef",
+    "full/dummy": "3653f764227d90d4f012e986b6e640103dd6955ee8391f6d6d2276fef73e5e22",
+    "unaware/logreg": "85bb482737e72f6d388aab93d0dd17e1925c60a9fbe87f4470c702d075ae3b0d",
+    "unaware/tree": "9ef3bc00cf07e731413cd7e382908479b1beb9b245525b14c26ccc1dbe8a2050",
+    "unaware/lda": "a2feab1fbb8dd9b109a49fe7135ee655638dbbbca4d65dd92356d6dce994b982",
+    "unaware/rf": "07197d954adcceaa48d163b9904e6f9806c0c86c3a064f5b988eba9f7e5d832e",
+    "unaware/svm": "b50bc3cb86721d5609b89de623de7598bbd1accc7e2c9bb8f3ed01849eb29600",
+    "unaware/mlp": "11c2043037565d25274e6c2ad8776c7a5a73733d716c5bc0d33726e6cdad727f",
+    "unaware/dummy": "298ccaf491e2bf4fed35e93d7f82cfd168e6d91ef69827235b9154b63c4bcc64",
+    "full_nodoc/logreg": "1afe0209a6ad64da3cdc2870bdad9c6c08d85b8d8c677cb8623f8a257ca4080b",
+    "full_nodoc/tree": "5052b752cad8fa7013aa119df43b0a6d244eebf930f129573196ee64d136d05c",
+    "full_nodoc/lda": "8bb339222371ef3ca53d8c0ab149d1ff1c1a732cf81da498bcd0e45945aafb5e",
+    "full_nodoc/rf": "fa59e5ba51b007ec6573c0db55c0c33499d23a8e8efa07b1cfdc8e7d390f9645",
+    "full_nodoc/svm": "0e214756a0dd6799fc3a73b775fc1aa0c4dffb49f7e39a7af5a149f220217eb8",
+    "full_nodoc/mlp": "5d6ffd1af26a55bb88e32e0a07621b3d461d98f883619f5adfcce3b69568e42e",
+    "full_nodoc/dummy": "6145d930289a8d91382328a481b562fd42b94568c0a02d8240357d8207fbd34d"
+  }
+}

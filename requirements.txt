@@ -1,11 +1,13 @@
 pandas>=2.2
 numpy>=1.26
-scikit-learn>=1.5
-imbalanced-learn>=0.12
+# Pinned: the shared model bundles in models/ are pickles and only load reliably with the
+# scikit-learn version that wrote them (also the version in split_manifest.json).
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
 matplotlib>=3.8
 seaborn>=0.13
 xlrd>=2.0.1
 joblib>=1.3
-shap
-lime
-fairlearn
+shap==0.54.1
+lime==0.2.0.1
+fairlearn==0.15.0

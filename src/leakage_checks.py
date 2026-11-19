@@ -93,6 +93,15 @@ def main() -> int:
     unscaled = build_pipeline(LogisticRegression(max_iter=500), scale=False).fit(Xs, ys)
     check("Pipeline scale=False (for trees) runs", len(unscaled.predict(X_test)) == len(X_test))
 
+    # 7b. Fairness-through-unawareness pipelines must really ignore SEX and AGE
+    unaware = build_pipeline(LogisticRegression(max_iter=500), scale=True, drop=("SEX", "AGE")).fit(Xs, ys)
+    seen = list(unaware.named_steps["prep"].get_feature_names_out())
+    X_flip = X_test.assign(SEX=3 - X_test["SEX"], AGE=X_test["AGE"].sample(frac=1, random_state=SEED).to_numpy())
+    check("Unaware pipeline (drop SEX, AGE) never sees them and ignores changes to them",
+          not any(c == "AGE" or c.startswith("SEX") for c in seen)
+          and np.allclose(unaware.predict_proba(X_test), unaware.predict_proba(X_flip)),
+          f"{len(seen)} columns after encoding")
+
     # 8. SMOTE must keep the category codes valid and balance the classes (training fold only)
     smote_pipe = build_pipeline(LogisticRegression(max_iter=500), scale=True, resample="smote")
     res = ImbPipeline(smote_pipe.steps[:2])  # scaler/codes stage + SMOTENC

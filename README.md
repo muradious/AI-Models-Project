@@ -10,12 +10,51 @@ https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients
 pip install -r requirements.txt
 python src/download_data.py      # downloads + extracts into data/raw/uci_350/
 python src/data_prep.py          # cleans, makes ONE stratified split -> data/processed/   (Data Lead runs this once)
-python src/leakage_checks.py     # 19 automated checks, must all pass
+python src/leakage_checks.py     # 20 automated checks, must all pass
 python src/eda.py                # figures/ and outputs/ (training set only)
 ```
 
 `data_prep.py` refuses to overwrite an existing split unless you pass `--overwrite`.
 **Commit `data/processed/` to Git** so all three of us use byte-identical train/test files.
+
+## Phase 2: modelling (training set only)
+
+```
+python src/train.py                      # 6 models + majority baseline, 5-fold CV, ~20 min on 2 cores
+python src/plot_cv.py                    # figures/cv_model_comparison_full.png
+python src/train.py --variant unaware    # fairness extension: SEX and AGE hidden from the model
+python src/train.py --variant full_nodoc # sensitivity: rows with undocumented codes dropped
+
+python src/evaluate.py --dry-run         # rehearsal on 20% of TRAIN rows; never opens test.csv
+python src/evaluate.py --confirm         # THE single test evaluation of every variant (writes a lock file)
+python src/plot_eval.py                  # test figures from the saved results
+```
+
+`evaluate.py --confirm` refuses to run until every variant in `models.VARIANTS` is trained, and refuses
+to run again if any bundle changed after the first run (that would reuse the test set for model choice).
+It writes per-model test metrics with 95% bootstrap CIs, paired differences (model vs model, unaware vs
+full, nodoc vs full) and per-client test predictions to `outputs/evaluation/` for the fairness and
+explainability steps.
+
+`src/models.py` holds every estimator and grid. `train.py` does, per model: GridSearchCV (ROC AUC) on
+train folds, out-of-fold probabilities, an F1-maximizing decision threshold averaged over the 5
+validation folds, then a refit on all training rows. Bundles go to `models/<variant>/<model>.joblib`,
+tables to `outputs/modeling/<variant>/`. **Commit both** (~16 MB): the Modelling Lead trains once and
+everyone else explains and evaluates the same frozen models, exactly as with the shared split.
+Load a bundle with `models.load_bundle()` and predict with `models.predict_label()` (uses the frozen
+threshold, not 0.5). The test set is only used by the final evaluation script, once, after every
+variant above is trained.
+
+Imbalance handling (as in the proposal: weights, training only): `class_weight="balanced"` for
+LogReg, Decision Tree and SVM; `"balanced_subsample"` for Random Forest; balanced `sample_weight`
+for the MLP; `priors=[0.5, 0.5]` for LDA (it has no weights). SMOTE is kept for a sensitivity check.
+The Decision Tree is capped at depth 5 so its rules stay readable. The SVM is tuned on 8,000 training
+rows (cost), then refit on all of them inside `CalibratedClassifierCV(method="sigmoid", ensemble=False)`
+(the replacement for the deprecated `SVC(probability=True)`). Its probabilities are therefore
+calibrated, while the class-weighted models' are pushed up, so its threshold (0.27) is lower than theirs
+(about 0.55). Compare models by AUC, PR-AUC and rankings of explanations, not raw probability levels.
+
+scikit-learn is pinned to 1.9.1 in `requirements.txt`: the committed bundles are pickles.
 
 ## How everyone loads the data (notebooks)
 

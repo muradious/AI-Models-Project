@@ -1,0 +1,7 @@
+{
+  "shap_global_s": 13.0,
+  "shap_additivity_max_error": 8.881784197001252e-16,
+  "shap_cases_s": 1.6,
+  "perm_importance_s": 1.4,
+  "lime_s": 5.4
+}

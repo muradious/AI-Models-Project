@@ -56,6 +56,25 @@ calibrated, while the class-weighted models' are pushed up, so its threshold (0.
 
 scikit-learn is pinned to 1.9.1 in `requirements.txt`: the committed bundles are pickles.
 
+## Phase 3: explainability (frozen models, nothing is retrained)
+
+```
+python src/explain_intrinsic.py                                           # LR/LDA coefficients + tree rules (~1 min)
+python src/explain_pdp.py                                                 # PDP + ICE, six models (~20 s)
+python src/explain_posthoc.py --models logreg tree lda rf mlp --reference # SHAP, permutation importance, LIME (~5 min)
+python src/explain_posthoc.py --models svm                                # same for the SVM (~25 min, run in parallel)
+python src/explain_posthoc.py --summarize                                 # tables + figures
+```
+
+`src/explain_common.py` fixes everything the methods share: the frozen `models/full` bundles, a
+50-row TRAIN background, 200 stratified TEST rows explained globally (100 of them with LIME), and six
+local cases chosen by a fixed consensus rule (TP, TN, FN, FP, interpretable-vs-black-box disagreement,
+borderline). All post-hoc methods explain P(default) of the full pipeline in the original 23-feature
+space, so they are comparable across models. The SVM is explained through an exact vectorized copy of
+the same calibrated model (checked to 1e-10; libsvm alone is too slow for SHAP). Compare models by
+rankings or shares of attribution, not raw values: their probability scales differ.
+Tables go to `outputs/explain/` (commit them), figures to `figures/xai_*.png`.
+
 ## How everyone loads the data (notebooks)
 
 ```python

@@ -5,11 +5,12 @@ data/raw/
 figures/
 outputs/*
 
-# NOTE: models/, outputs/modeling/ and outputs/evaluation/ are deliberately NOT ignored (~45 MB):
+# NOTE: models/, outputs/modeling/, outputs/evaluation/ and outputs/explain/ are deliberately NOT ignored:
 # everyone explains and evaluates the SAME frozen models, thresholds and test predictions,
 # just as we share the same split. outputs/evaluation_dryrun/ stays ignored (never reported).
 !outputs/modeling/
 !outputs/evaluation/
+!outputs/explain/
 
 # NOTE: data/processed/ is deliberately NOT ignored, so all three of us share the identical split.
 

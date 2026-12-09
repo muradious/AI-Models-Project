@@ -1,0 +1,3 @@
+model,rows,per_row_corr_median,per_row_corr_min,mean_abs_error_vs_mean_abs_shap,global_rank_spearman,global_top5_overlap
+tree,200,0.998970279998269,0.964031645398963,0.058556809170139446,1.0,1.0
+rf,200,0.9991599990136,0.977495138943637,0.050207394944457154,1.0,1.0

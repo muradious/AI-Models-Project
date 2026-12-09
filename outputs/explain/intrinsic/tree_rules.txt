@@ -1,0 +1,59 @@
+Decision Tree (depth 5, 28 leaves, threshold 0.57).
+Real default rates on the training rows reaching each leaf; test rates as a check.
+
+ 1. IF PAY_0 ≥ 2 AND PAY_6 ≥ 2 AND 2,208 ≤ BILL_AMT1 ≤ 19,088
+    THEN DEFAULT  |  train: 83% of 233  |  test: 85% of 80
+ 2. IF EDUCATION = graduate school AND PAY_0 ≥ 2 AND PAY_6 ≤ 1 AND BILL_AMT1 ≥ 2,208
+    THEN DEFAULT  |  train: 76% of 298  |  test: 62% of 73
+ 3. IF PAY_0 ≥ 2 AND PAY_6 ≥ 2 AND BILL_AMT1 ≥ 19,089
+    THEN DEFAULT  |  train: 75% of 679  |  test: 73% of 168
+ 4. IF EDUCATION ≠ graduate school AND PAY_0 ≥ 2 AND PAY_6 ≤ 1 AND BILL_AMT1 ≥ 2,208
+    THEN DEFAULT  |  train: 65% of 1,083  |  test: 65% of 252
+ 5. IF PAY_0 = 1 AND PAY_2 ≥ 2 AND PAY_3 ≥ 2 AND PAY_AMT5 ≤ 4
+    THEN DEFAULT  |  train: 57% of 234  |  test: 61% of 57
+ 6. IF PAY_0 ≥ 2 AND BILL_AMT1 ≤ 2,207
+    THEN DEFAULT  |  train: 50% of 215  |  test: 54% of 48
+ 7. IF PAY_0 = 1 AND PAY_2 ≥ 2 AND PAY_3 ≥ 2 AND PAY_AMT5 ≥ 5
+    THEN DEFAULT  |  train: 46% of 562  |  test: 39% of 142
+ 8. IF PAY_0 ≤ 0 AND PAY_3 ≥ 2 AND BILL_AMT1 ≤ 6,435 AND PAY_AMT2 ≤ 1,602 AND PAY_AMT4 ≤ 688
+    THEN DEFAULT  |  train: 44% of 202  |  test: 37% of 60
+ 9. IF PAY_0 = 1 AND PAY_2 ≥ 2 AND PAY_3 ≤ 1 AND PAY_AMT3 ≤ 1,942
+    THEN DEFAULT  |  train: 40% of 321  |  test: 33% of 73
+10. IF PAY_0 ≤ 0 AND PAY_4 ≥ 2 AND PAY_AMT2 ≥ 1,603 AND PAY_AMT5 ≤ 735
+    THEN DEFAULT  |  train: 37% of 210  |  test: 30% of 37
+11. IF PAY_0 = 1 AND PAY_2 ≤ 1 AND PAY_AMT3 ≤ 1 AND PAY_AMT4 ≤ 0
+    THEN DEFAULT  |  train: 35% of 688  |  test: 35% of 168
+12. IF PAY_0 ≤ 0 AND PAY_3 ≥ 2 AND BILL_AMT1 ≥ 6,436 AND PAY_AMT2 ≤ 1,602 AND PAY_AMT4 ≤ 688
+    THEN DEFAULT  |  train: 35% of 201  |  test: 37% of 38
+13. IF PAY_0 ≤ 0 AND PAY_3 ≥ 2 AND PAY_AMT1 ≤ 3,313 AND PAY_AMT2 ≤ 1,602 AND PAY_AMT4 ≥ 689
+    THEN DEFAULT  |  train: 32% of 206  |  test: 24% of 51
+14. IF PAY_0 = 1 AND PAY_2 ≥ 2 AND PAY_3 ≤ 1 AND PAY_AMT3 ≥ 1,943
+    THEN DEFAULT  |  train: 30% of 343  |  test: 40% of 92
+15. IF PAY_0 ≤ 0 AND PAY_4 ≥ 2 AND PAY_AMT2 ≥ 1,603 AND PAY_AMT4 ≤ 1,783 AND PAY_AMT5 ≥ 736
+    THEN NO DEFAULT  |  train: 26% of 221  |  test: 29% of 66
+16. IF PAY_0 = 1 AND PAY_2 ≤ 1 AND PAY_AMT3 ≤ 1 AND PAY_AMT4 ≥ 1
+    THEN NO DEFAULT  |  train: 24% of 202  |  test: 19% of 53
+17. IF PAY_0 ≤ 0 AND PAY_3 ≤ 1 AND PAY_AMT1 ≤ 1,375 AND PAY_AMT2 ≤ 1,602 AND PAY_AMT4 ≤ 2,048
+    THEN NO DEFAULT  |  train: 22% of 2,806  |  test: 19% of 708
+18. IF PAY_0 = 1 AND PAY_2 ≤ 1 AND PAY_AMT3 ≥ 2 AND PAY_AMT4 ≤ 294
+    THEN NO DEFAULT  |  train: 21% of 246  |  test: 23% of 44
+19. IF PAY_0 ≤ 0 AND PAY_3 ≥ 2 AND PAY_AMT1 ≥ 3,314 AND PAY_AMT2 ≤ 1,602 AND PAY_AMT4 ≥ 689
+    THEN NO DEFAULT  |  train: 20% of 333  |  test: 21% of 91
+20. IF PAY_0 ≤ 0 AND PAY_4 ≥ 2 AND PAY_AMT2 ≥ 1,603 AND PAY_AMT4 ≥ 1,784 AND PAY_AMT5 ≥ 736
+    THEN NO DEFAULT  |  train: 17% of 216  |  test: 25% of 59
+21. IF LIMIT_BAL ≤ 75,000 AND PAY_0 ≤ 0 AND PAY_4 ≤ 1 AND 1,603 ≤ PAY_AMT2 ≤ 8,298
+    THEN NO DEFAULT  |  train: 15% of 2,028  |  test: 16% of 509
+22. IF PAY_0 ≤ 0 AND PAY_3 ≤ 1 AND PAY_AMT2 ≤ 1,602 AND PAY_AMT3 ≤ 577 AND PAY_AMT4 ≥ 2,049
+    THEN NO DEFAULT  |  train: 15% of 302  |  test: 7% of 83
+23. IF PAY_0 ≤ 0 AND PAY_3 ≤ 1 AND PAY_AMT1 ≥ 1,376 AND PAY_AMT2 ≤ 1,602 AND PAY_AMT4 ≤ 2,048
+    THEN NO DEFAULT  |  train: 15% of 1,951  |  test: 15% of 486
+24. IF LIMIT_BAL ≥ 75,001 AND PAY_0 ≤ 0 AND PAY_4 ≤ 1 AND BILL_AMT2 ≤ 4,515 AND PAY_AMT2 ≥ 1,603
+    THEN NO DEFAULT  |  train: 13% of 1,497  |  test: 15% of 363
+25. IF PAY_0 = 1 AND PAY_2 ≤ 1 AND PAY_AMT3 ≥ 2 AND PAY_AMT4 ≥ 295
+    THEN NO DEFAULT  |  train: 11% of 353  |  test: 12% of 89
+26. IF LIMIT_BAL ≤ 75,000 AND PAY_0 ≤ 0 AND PAY_4 ≤ 1 AND PAY_AMT2 ≥ 8,299
+    THEN NO DEFAULT  |  train: 8% of 216  |  test: 4% of 49
+27. IF LIMIT_BAL ≥ 75,001 AND PAY_0 ≤ 0 AND PAY_4 ≤ 1 AND BILL_AMT2 ≥ 4,516 AND PAY_AMT2 ≥ 1,603
+    THEN NO DEFAULT  |  train: 8% of 7,477  |  test: 9% of 1,891
+28. IF PAY_0 ≤ 0 AND PAY_3 ≤ 1 AND PAY_AMT2 ≤ 1,602 AND PAY_AMT3 ≥ 578 AND PAY_AMT4 ≥ 2,049
+    THEN NO DEFAULT  |  train: 7% of 649  |  test: 16% of 163

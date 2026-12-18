@@ -1,0 +1,3 @@
+model,terms,ci_crosses_0,top5_terms,top5_with_ci_crossing_0,min_sign_stability_top5
+lda,26,13,EDUCATION: other vs graduate school; PAY_0; BILL_AMT1; BILL_AMT2; MARRIAGE: single vs married,BILL_AMT2,0.96
+logreg,26,12,EDUCATION: other vs graduate school; PAY_0; BILL_AMT1; BILL_AMT2; PAY_AMT1,BILL_AMT2,0.955

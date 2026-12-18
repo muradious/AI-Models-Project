@@ -61,10 +61,10 @@ def max_evals(n_permutations: int) -> int:
 
 
 # ------------------------------------------------------------------ SHAP
-def shap_explain(f, X: pd.DataFrame, n_permutations: int, bg: pd.DataFrame):
+def shap_explain(f, X: pd.DataFrame, n_permutations: int, bg: pd.DataFrame, seed: int = SEED):
     import shap
     masker = shap.maskers.Independent(bg.to_numpy(dtype=float), max_samples=len(bg))
-    explainer = shap.PermutationExplainer(f, masker, seed=SEED)
+    explainer = shap.PermutationExplainer(f, masker, seed=seed)
     return explainer(X.to_numpy(dtype=float), max_evals=max_evals(n_permutations), silent=True)
 
 

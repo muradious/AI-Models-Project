@@ -64,6 +64,12 @@ python src/explain_pdp.py                                                 # PDP 
 python src/explain_posthoc.py --models logreg tree lda rf mlp --reference # SHAP, permutation importance, LIME (~5 min)
 python src/explain_posthoc.py --models svm                                # same for the SVM (~25 min, run in parallel)
 python src/explain_posthoc.py --summarize                                 # tables + figures
+
+# part B: critical evaluation (agreement, stability, faithfulness, domain sanity)
+python src/explain_evaluate.py --models logreg tree lda rf mlp             # re-runs (~4 min)
+python src/explain_evaluate.py --models svm                                # (~12 min, run in parallel)
+python src/explain_evaluate.py --large-background logreg tree lda rf mlp   # 200-row SHAP reference (~3 min)
+python src/explain_evaluate.py --summarize                                 # scorecard + figures xai_eval_*.png
 ```
 
 `src/explain_common.py` fixes everything the methods share: the frozen `models/full` bundles, a
@@ -73,7 +79,8 @@ borderline). All post-hoc methods explain P(default) of the full pipeline in the
 space, so they are comparable across models. The SVM is explained through an exact vectorized copy of
 the same calibrated model (checked to 1e-10; libsvm alone is too slow for SHAP). Compare models by
 rankings or shares of attribution, not raw values: their probability scales differ.
-Tables go to `outputs/explain/` (commit them), figures to `figures/xai_*.png`.
+Tables go to `outputs/explain/` (commit them), figures to `figures/xai_*.png`. Part B's one-page summary is
+`outputs/explain/evaluation/scorecard.md`; every flag in `domain_sanity.csv` states the rule and the numbers behind it.
 
 ## How everyone loads the data (notebooks)
 

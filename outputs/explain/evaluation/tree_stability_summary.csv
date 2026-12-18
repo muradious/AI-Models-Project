@@ -1,0 +1,8 @@
+,value
+refits,200.0
+root_is_PAY_0,1.0
+used_features_jaccard_median,0.6470588235294118
+importance_spearman_median,0.707280029955013
+share_using_SEX_AGE_or_MARRIAGE,0.62
+test_label_agreement_median,0.9525279492741532
+test_label_agreement_min,0.8529951610211914

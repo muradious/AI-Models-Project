@@ -11,6 +11,7 @@ outputs/*
 !outputs/modeling/
 !outputs/evaluation/
 !outputs/explain/
+!outputs/fairness/
 
 # NOTE: data/processed/ is deliberately NOT ignored, so all three of us share the identical split.
 

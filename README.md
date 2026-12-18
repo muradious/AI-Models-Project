@@ -82,6 +82,20 @@ rankings or shares of attribution, not raw values: their probability scales diff
 Tables go to `outputs/explain/` (commit them), figures to `figures/xai_*.png`. Part B's one-page summary is
 `outputs/explain/evaluation/scorecard.md`; every flag in `domain_sanity.csv` states the rule and the numbers behind it.
 
+## Phase 4: fairness (Fairlearn), fairness through unawareness, proxies
+
+```
+python src/fairness.py                  # ~6 min: audit, bootstrap gaps, proxy models, figures fair_*.png
+python src/fairness.py --figures-only   # re-plot from outputs/fairness/
+```
+
+Reads the frozen test predictions (`outputs/evaluation/predictions_{full,unaware}.csv`); nothing is tuned on
+the test set, and the proxy models are cross-validated on TRAIN only. Groups come from `audit_groups()`.
+A group is compared only if it has >= 100 test clients, >= 30 defaults and >= 30 non-defaults (fixed before
+the audit), against the largest group of its attribute, with 1,000 paired bootstrap resamples.
+`outputs/fairness/fairlearn_summary.csv` puts each model's demographic-parity ratio next to the ratio of the
+actual default rates, because a perfect model would reproduce the base-rate gap.
+
 ## How everyone loads the data (notebooks)
 
 ```python
